@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pendaftaran Multi-Step</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+  <main class="w-full max-w-2xl bg-white rounded-2xl shadow-lg p-6">
+
+    <h1 class="text-2xl font-bold text-center mb-6">
+      Form Pendaftaran
+    </h1>
+
+    <!-- Progress Indicator -->
+    <div
+      class="flex items-center justify-between mb-8"
+      aria-label="Progress pendaftaran"
+      role="progressbar"
+    >
+      <div id="progress1" class="text-center font-bold">
+        <span class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center mx-auto">
+          1
+        </span>
+        <p class="text-sm mt-1">Data Pribadi</p>
+      </div>
+
+      <div class="flex-1 h-1 bg-gray-300 mx-2"></div>
+
+      <div id="progress2" class="text-center">
+        <span class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center mx-auto">
+          2
+        </span>
+        <p class="text-sm mt-1">Alamat</p>
+      </div>
+
+      <div class="flex-1 h-1 bg-gray-300 mx-2"></div>
+
+      <div id="progress3" class="text-center">
+        <span class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center mx-auto">
+          3
+        </span>
+        <p class="text-sm mt-1">Akun</p>
+      </div>
+    </div>
+
+    <form id="registrationForm">
+
+      <!-- STEP 1 -->
+      <section id="step1">
+        <h2 class="text-xl font-semibold mb-4">
+          Step 1: Data Pribadi
+        </h2>
+
+        <div class="mb-4">
+          <label for="nama" class="block font-medium mb-1">
+            Nama Lengkap
+          </label>
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            required
+            aria-required="true"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="block font-medium mb-1">
+            Email
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            aria-required="true"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+        </div>
+
+        <div class="mb-4">
+          <label for="telepon" class="block font-medium mb-1">
+            Nomor Telepon
+          </label>
+          <input
+            type="tel"
+            id="telepon"
+            name="telepon"
+            pattern="[0-9]{10,13}"
+            required
+            aria-required="true"
+            placeholder="Contoh: 081234567890"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+        </div>
+
+        <p id="error1" class="text-red-600 mb-4" aria-live="polite"></p>
+
+        <button
+          type="button"
+          onclick="nextStep()"
+          class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+        >
+          Selanjutnya
+        </button>
+      </section>
+
+
+      <!-- STEP 2 -->
+      <section id="step2" class="hidden">
+        <h2 class="text-xl font-semibold mb-4">
+          Step 2: Alamat Pengiriman
+        </h2>
+
+        <div class="mb-4">
+          <label for="provinsi" class="block font-medium mb-1">
+            Provinsi
+          </label>
+          <select
+            id="provinsi"
+            name="provinsi"
+            required
+            aria-required="true"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">Pilih Provinsi</option>
+            <option>Jawa Timur</option>
+            <option>Jawa Barat</option>
+            <option>Jawa Tengah</option>
+            <option>Bali</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label for="kota" class="block font-medium mb-1">
+            Kota
+          </label>
+          <select
+            id="kota"
+            name="kota"
+            required
+            aria-required="true"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">Pilih Kota</option>
+            <option>Surabaya</option>
+            <option>Malang</option>
+            <option>Kediri</option>
+            <option>Mataram</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label for="kecamatan" class="block font-medium mb-1">
+            Kecamatan
+          </label>
+          <input
+            type="text"
+            id="kecamatan"
+            name="kecamatan"
+            required
+            aria-required="true"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+        </div>
+
+        <div class="mb-4">
+          <label for="alamat" class="block font-medium mb-1">
+            Alamat Lengkap
+          </label>
+          <textarea
+            id="alamat"
+            name="alamat"
+            required
+            aria-required="true"
+            rows="4"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          ></textarea>
+        </div>
+
+        <div class="mb-4">
+          <label for="kodepos" class="block font-medium mb-1">
+            Kode Pos
+          </label>
+          <input
+            type="text"
+            id="kodepos"
+            name="kodepos"
+            pattern="[0-9]{5}"
+            maxlength="5"
+            required
+            aria-required="true"
+            placeholder="5 digit"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+        </div>
+
+        <p id="error2" class="text-red-600 mb-4" aria-live="polite"></p>
+
+        <div class="flex gap-3">
+          <button
+            type="button"
+            onclick="prevStep()"
+            class="w-1/2 bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600"
+          >
+            Sebelumnya
+          </button>
+
+          <button
+            type="button"
+            onclick="nextStep()"
+            class="w-1/2 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+          >
+            Selanjutnya
+          </button>
+        </div>
+      </section>
+
+
+      <!-- STEP 3 -->
+      <section id="step3" class="hidden">
+        <h2 class="text-xl font-semibold mb-4">
+          Step 3: Akun & Keamanan
+        </h2>
+
+        <div class="mb-4">
+          <label for="username" class="block font-medium mb-1">
+            Username
+          </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            minlength="5"
+            required
+            aria-required="true"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="block font-medium mb-1">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="password"
+            name="password"
+            pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}"
+            required
+            aria-required="true"
+            aria-describedby="passwordHint"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+
+          <p id="passwordHint" class="text-sm text-gray-500 mt-1">
+            Minimal 8 karakter, memiliki 1 huruf besar dan 1 angka.
+          </p>
+        </div>
+
+        <div class="mb-4">
+          <label for="konfirmasi" class="block font-medium mb-1">
+            Konfirmasi Password
+          </label>
+
+          <input
+            type="password"
+            id="konfirmasi"
+            name="konfirmasi"
+            required
+            aria-required="true"
+            class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+        </div>
+
+        <div class="mb-4">
+          <label class="flex items-center gap-2">
+            <input
+              type="checkbox"
+              id="syarat"
+              required
+              aria-required="true"
+            >
+            Saya menyetujui Syarat & Ketentuan
+          </label>
+        </div>
+
+        <p id="error3" class="text-red-600 mb-4" aria-live="polite"></p>
+
+        <div class="flex gap-3">
+          <button
+            type="button"
+            onclick="prevStep()"
+            class="w-1/2 bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600"
+          >
+            Sebelumnya
+          </button>
+
+          <button
+            type="submit"
+            aria-label="Submit formulir pendaftaran"
+            class="w-1/2 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700"
+          >
+            Submit
+          </button>
+        </div>
+      </section>
+
+    </form>
+
+  </main>
+
+
+  <script>
+    let currentStep = 1;
+
+    const steps = [
+      document.getElementById("step1"),
+      document.getElementById("step2"),
+      document.getElementById("step3")
+    ];
+
+    function showStep(step) {
+      steps.forEach((item, index) => {
+        item.classList.toggle("hidden", index !== step - 1);
+      });
+
+      updateProgress(step);
+    }
+
+    function updateProgress(step) {
+      for (let i = 1; i <= 3; i++) {
+        const circle = document.querySelector(`#progress${i} span`);
+
+        if (i <= step) {
+          circle.classList.remove("bg-gray-300");
+          circle.classList.add("bg-blue-600", "text-white");
+        } else {
+          circle.classList.remove("bg-blue-600", "text-white");
+          circle.classList.add("bg-gray-300");
+        }
+      }
+    }
+
+    function nextStep() {
+      const currentSection = steps[currentStep - 1];
+      const inputs = currentSection.querySelectorAll(
+        "input, select, textarea"
+      );
+
+      let valid = true;
+
+      inputs.forEach(input => {
+        if (!input.checkValidity()) {
+          input.reportValidity();
+          valid = false;
+        }
+      });
+
+      if (!valid) return;
+
+      if (currentStep < 3) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    document
+      .getElementById("registrationForm")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const password = document.getElementById("password").value;
+        const konfirmasi = document.getElementById("konfirmasi").value;
+
+        if (password !== konfirmasi) {
+          document.getElementById("error3").textContent =
+            "Konfirmasi password harus sama dengan password.";
+          document.getElementById("konfirmasi").focus();
+          return;
+        }
+
+        document.getElementById("error3").textContent =
+          "Pendaftaran berhasil dikirim!";
+      });
+
+    showStep(1);
+  </script>
+
+</body>
+</html>
