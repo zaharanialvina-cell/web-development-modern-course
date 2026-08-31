@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EventKu membantu kamu mendaftar acara favorit dengan mudah, cepat, dan aman.">
+    <title>EventKu - Pendaftaran Acara</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-100">
+
+    <main class="px-4 py-10">
+
+        <div class="max-w-3xl mx-auto">
+
+            <!-- Judul -->
+            <header class="text-center mb-8">
+                <p class="text-indigo-600 font-semibold tracking-wide">
+                    EVENTKU
+                </p>
+
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mt-2">
+                    Daftar Event Favoritmu
+                </h1>
+
+                <p class="text-slate-500 mt-2">
+                    Lengkapi data untuk mendapatkan tiket acara pilihanmu.
+                </p>
+            </header>
+
+
+            <!-- Progress Indicator -->
+            <nav
+                aria-label="Progress pendaftaran"
+                class="bg-white rounded-2xl shadow-sm p-5 mb-6">
+
+                <ol class="flex items-center justify-between">
+
+                    <li class="flex flex-col items-center">
+                        <span
+                            id="circle1"
+                            class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">
+                            1
+                        </span>
+
+                        <span class="text-xs mt-2 font-medium">
+                            Peserta
+                        </span>
+                    </li>
+
+                    <div class="h-1 flex-1 bg-slate-200 mx-3">
+                    </div>
+
+                    <li class="flex flex-col items-center">
+                        <span
+                            id="circle2"
+                            class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold">
+                            2
+                        </span>
+
+                        <span class="text-xs mt-2 font-medium">
+                            Acara
+                        </span>
+                    </li>
+
+                    <div class="h-1 flex-1 bg-slate-200 mx-3">
+                    </div>
+
+                    <li class="flex flex-col items-center">
+                        <span
+                            id="circle3"
+                            class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold">
+                            3
+                        </span>
+
+                        <span class="text-xs mt-2 font-medium">
+                            Akun
+                        </span>
+                    </li>
+
+                </ol>
+            </nav>
+
+
+            <!-- Form -->
+            <form
+                id="eventForm"
+                action="#"
+                method="post"
+                class="bg-white rounded-2xl shadow-sm p-6 md:p-8">
+
+                <!-- STEP 1 -->
+                <section id="step1">
+
+                    <h2 class="text-2xl font-bold text-slate-800 mb-1">
+                        Data Peserta
+                    </h2>
+
+                    <p class="text-slate-500 mb-6">
+                        Masukkan informasi dasar kamu.
+                    </p>
+
+
+                    <div class="mb-5">
+                        <label
+                            for="nama"
+                            class="block font-medium mb-2">
+                            Nama Lengkap <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nama"
+                            name="nama"
+                            required
+                            minlength="3"
+                            maxlength="50"
+                            aria-required="true"
+                            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+
+                    <div class="mb-5">
+                        <label
+                            for="email"
+                            class="block font-medium mb-2">
+                            Email <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            aria-required="true"
+                            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+
+                    <div class="mb-6">
+                        <label
+                            for="telepon"
+                            class="block font-medium mb-2">
+                            Nomor Telepon <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telepon"
+                            name="telepon"
+                            required
+                            aria-required="true"
+                            pattern="[0-9]{10,13}"
+                            placeholder="08xxxxxxxxxx"
+                            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            Masukkan 10–13 digit nomor.
+                        </p>
+                    </div>
+
+
+                    <button
+                        type="button"
+                        onclick="nextStep(1)"
+                        class="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700">
+
+                        Selanjutnya →
+                    </button>
+
+                </section>
+
+
+                <!-- STEP 2 -->
+                <section id="step2" class="hidden">
+
+                    <h2 class="text-2xl font-bold text-slate-800 mb-1">
+                        Detail Acara
+                    </h2>
+
+                    <p class="text-slate-500 mb-6">
+                        Pilih acara dan tentukan jadwal kedatanganmu.
+                    </p>
+
+
+                    <div class="mb-5">
+                        <label
+                            for="acara"
+                            class="block font-medium mb-2">
+                            Pilih Acara <span class="text-red-500">*</span>
+                        </label>
+
+                        <select
+                            id="acara"
+                            name="acara"
+                            required
+                            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+                            <option value="">-- Pilih acara --</option>
+                            <option value="music">Festival Musik Nusantara</option>
+                            <option value="creative">Creative Youth Expo</option>
+                            <option value="tech">Tech Future Day</option>
+                            <option value="book">Book & Culture Festival</option>
+                        </select>
+                    </div>
+
+
+                    <div class="mb-5">
+                        <label
+                            for="kota"
+                            class="block font-medium mb-2">
+                            Kota Acara <span class="text-red-500">*</span>
+                        </label>
+
+                        <select
+                            id="kota"
+                            name="kota"
+                            required
+                            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+                            <option value="">-- Pilih kota --</option>
+                            <option value="jakarta">Jakarta</option>
+                            <option value="bandung">Bandung</option>
+                            <option value="surabaya">Surabaya</option>
+                            <option value="malang">Malang</option>
+                        </select>
+                    </div>
+
+
+                    <div class="grid md:grid-cols-2 gap-5 mb-5">
+
+                        <div>
+                            <label
+                                for="tanggal"
+                                class="block font-medium mb-2">
+                                Tanggal Hadir <span class="text-red-500">*</span>
+                            </label>
+
+                            <input
+                                type="date"
+                                id="tanggal"
+                                name="tanggal"
+                                required
+                                class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+
+                        <div>
+                            <label
+                                for="tiket"
+                                class="block font-medium mb-2">
+                                Jumlah Tiket <span class="text-red-500">*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="tiket"
+                                name="tiket"
+                                min="1"
+                                max="5"
+                                required
+                                class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-6">
+                        <label
+                            for="catatan"
+                            class="block font-medium mb-2">
+                            Catatan Tambahan
+                        </label>
+
+                        <textarea
+                            id="catatan"
+                            name="catatan"
+                            rows="3"
+                            placeholder="Tulis catatan jika diperlukan..."
+                            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+
+
+                    <div class="grid grid-cols-2 gap-3">
+
+                        <button
+                            type="button"
+                            onclick="previousStep(2)"
+                            class="border border-slate-300 py-3 rounded-xl font-semibold hover:bg-slate-50">
+
+                            ← Sebelumnya
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="nextStep(2)"
+                            class="bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700">
+
+                            Selanjutnya →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 3 -->
+                <section id="step3" class="hidden">
+
+                    <h2 class="text-2xl font-bold text-slate-800 mb-1">
+                        Akun & Keamanan
+                    </h2>
+
+                    <p class="text-slate-500 mb-6">
+                        Buat akun untuk mengelola tiketmu.
+                    </p>
+
+
+                    <div class="mb-5">
+                        <label
+                            for="username"
+                            class="block font-medium mb-2">
+                            Username <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            required
+                            minlength="5"
+                            aria-required="true"
+                            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            Minimal 5 karakter.
+                        </p>
+                    </div>
+
+
+                    <div class="mb-5">
+                        <label
+                            for="password"
+                            class="block font-medium mb-2">
+                            Password <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            minlength="8"
+                            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                            aria-required="true"
+                            aria-describedby="passwordHelp"
+                            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+                        <p
+                            id="passwordHelp"
+                            class="text-sm text-slate-500 mt-1">
+                            Minimal 8 karakter, terdiri dari huruf besar,
+                            huruf kecil, dan angka.
+                        </p>
+                    </div>
+
+
+                    <div class="mb-5">
+                        <label
+                            for="konfirmasi"
+                            class="block font-medium mb-2">
+                            Konfirmasi Password <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            type="password"
+                            id="konfirmasi"
+                            name="konfirmasi"
+                            required
+                            aria-required="true"
+                            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+
+                    <div class="mb-6">
+
+                        <label class="flex gap-3 items-start cursor-pointer">
+
+                            <input
+                                type="checkbox"
+                                id="syarat"
+                                name="syarat"
+                                required
+                                aria-required="true"
+                                class="mt-1 w-4 h-4">
+
+                            <span class="text-sm">
+                                Saya menyetujui syarat dan ketentuan
+                                pendaftaran EventKu.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="grid grid-cols-2 gap-3">
+
+                        <button
+                            type="button"
+                            onclick="previousStep(3)"
+                            class="border border-slate-300 py-3 rounded-xl font-semibold hover:bg-slate-50">
+
+                            ← Sebelumnya
+                        </button>
+
+                        <button
+                            type="submit"
+                            aria-label="Daftar EventKu"
+                            class="bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700">
+
+                            Daftar Sekarang
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </form>
+
+
+            <p
+                id="successMessage"
+                class="hidden mt-5 bg-green-100 text-green-700 p-4 rounded-xl text-center font-medium"
+                aria-live="polite">
+
+                🎉 Pendaftaran berhasil!
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        let currentStep = 1;
+
+        function validateStep(step) {
+
+            const section = document.getElementById("step" + step);
+            const fields = section.querySelectorAll("input, select, textarea");
+
+            for (const field of fields) {
+
+                if (!field.checkValidity()) {
+                    field.reportValidity();
+                    field.focus();
+                    return false;
+                }
+
+            }
+
+            return true;
+        }
+
+
+        function nextStep(step) {
+
+            if (!validateStep(step)) {
+                return;
+            }
+
+            document.getElementById("step" + step).classList.add("hidden");
+
+            currentStep = step + 1;
+
+            document
+                .getElementById("step" + currentStep)
+                .classList.remove("hidden");
+
+            updateProgress();
+
+            document
+                .getElementById("step" + currentStep)
+                .querySelector("input, select, textarea")
+                ?.focus();
+        }
+
+
+        function previousStep(step) {
+
+            document
+                .getElementById("step" + step)
+                .classList.add("hidden");
+
+            currentStep = step - 1;
+
+            document
+                .getElementById("step" + currentStep)
+                .classList.remove("hidden");
+
+            updateProgress();
+
+            document
+                .getElementById("step" + currentStep)
+                .querySelector("input, select, textarea")
+                ?.focus();
+        }
+
+
+        function updateProgress() {
+
+            const circles = [
+                document.getElementById("circle1"),
+                document.getElementById("circle2"),
+                document.getElementById("circle3")
+            ];
+
+            circles.forEach((circle, index) => {
+
+                if (index + 1 <= currentStep) {
+
+                    circle.classList.remove(
+                        "bg-slate-200",
+                        "text-slate-500"
+                    );
+
+                    circle.classList.add(
+                        "bg-indigo-600",
+                        "text-white"
+                    );
+
+                } else {
+
+                    circle.classList.remove(
+                        "bg-indigo-600",
+                        "text-white"
+                    );
+
+                    circle.classList.add(
+                        "bg-slate-200",
+                        "text-slate-500"
+                    );
+                }
+
+            });
+        }
+
+
+        document
+            .getElementById("eventForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const confirmation =
+                    document.getElementById("konfirmasi").value;
+
+                if (password !== confirmation) {
+
+                    alert("Konfirmasi password harus sama dengan password.");
+
+                    document
+                        .getElementById("konfirmasi")
+                        .focus();
+
+                    return;
+                }
+
+                document
+                    .getElementById("successMessage")
+                    .classList.remove("hidden");
+
+            });
+
+    </script>
+
+</body>
+</html>
